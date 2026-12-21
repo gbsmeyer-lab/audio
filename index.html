@@ -227,7 +227,7 @@
       { id: 'funkstrecke', t: 'Funkstrecken-Simulator', d: 'Das Einrichten einer Sennheiser G4 Funkstrecke verstehen', g: 'mic', k: 'Gerät', u: 'https://simheiser.vercel.app', img: 'simheiser', pos: 'center' },
 
       { id: 'mixer-funktionsgruppen', t: 'Mixer-Funktionsgruppen', d: 'Überblick über die Funktionsgruppen analoger Audiomischpulte', g: 'mix', k: 'Konzept', u: 'https://mixer-funktionsgruppen.vercel.app/', img: 'funktionsgruppen', pos: 'top' },
-      { id: 'analoges-mischpult', t: 'Analoges Mischpult', d: 'AUX-Sends, Routing, PFL & Signalflussdiagramm ausprobieren', g: 'mix', k: 'Gerät', u: 'https://edu-mixer-pro.vercel.app', img: 'analog', pos: 'top' },
+      { id: 'analoges-mischpult', t: 'Analoges Mischpult', d: 'AUX-Sends, Routing, PFL & Signalfluss ausprobieren – mit Übungen und Fehlersuche', g: 'mix', k: 'Gerät', u: 'https://edu-mixer-pro.vercel.app', img: 'analog', pos: 'top', spos: 'top' },
       { id: 'digitales-mischpult', t: 'Digitales Mischpult', d: 'Kreiert euren eigenen Mix am digitalen Mischpult', g: 'mix', k: 'Gerät', u: 'https://x32v2.vercel.app/', img: 'digital', pos: 'center' },
       { id: 'mixpre3-timecode', t: 'MixPre-3 + Timecode', d: 'Mobilen Recorder & Kamera mit Tentacles syncen', g: 'mix', k: 'Gerät', u: 'https://mixpre3.vercel.app/', img: 'mixpre', pos: 'center' },
 
@@ -309,6 +309,7 @@
       img.onload = () => media.classList.remove('is-loading');
       img.src = 'img/' + t.img + '.jpg';
       img.alt = 'Screenshot: ' + t.t;
+      img.style.objectPosition = t.spos || '';
       $('thumbs').querySelectorAll('.thumb').forEach((b, i) => b.setAttribute('aria-pressed', i === sel ? 'true' : 'false'));
     }
 
