@@ -223,6 +223,7 @@
       { id: 'ad-wandlung', t: 'A/D-Wandlung', d: 'Sampling und Quantisierung bei der Wandlung von analog zu digital', g: 'schall', k: 'Konzept', u: 'a-d-wandler.html', img: 'adwandler', pos: 'top' },
 
       { id: 'richtcharakteristik', t: 'Richtcharakteristik', d: 'Wie gut empfangen Mikrofone Schall aus verschiedenen Richtungen?', g: 'mic', k: 'Konzept', u: 'https://3-d-microphone-polar-pattern.vercel.app', img: 'rc', pos: 'center' },
+      { id: 'stereolab', t: 'StereoLab', d: 'Dein virtueller Konzertsaal zum Experimentieren mit Stereomikrofonen', g: 'mic', k: 'Konzept', u: 'https://stereolab.vercel.app/', img: 'stereolab', pos: 'center' },
       { id: 'mic-check', t: 'Mic Check', d: 'Frequenzgang und Rauschverhalten von Mikrofontypen vergleichen', g: 'mic', k: 'Konzept', u: 'https://miccheck-alpha.vercel.app/', img: 'miccheck', pos: 'center' },
       { id: 'funkstrecke', t: 'Funkstrecken-Simulator', d: 'Das Einrichten einer Sennheiser G4 Funkstrecke verstehen', g: 'mic', k: 'Gerät', u: 'https://simheiser.vercel.app', img: 'simheiser', pos: 'center' },
 
@@ -263,7 +264,7 @@
     };
 
     /* Reihenfolge der Geräte in der Bühne oben (ids aus TOOLS) */
-    const STAGE = ['digitales-mischpult', 'tape-delay', 'pocket-6k-pro', 'bildmischer', 'analoges-mischpult', 'sony-zv-e1', 'mixpre3-timecode', 'rcp', 'studiolicht'];
+    const STAGE = ['digitales-mischpult', 'stereolab', 'pocket-6k-pro', 'bildmischer', 'analoges-mischpult', 'sony-zv-e1', 'mixpre3-timecode', 'rcp', 'studiolicht'];
 
     /* ========================================================= */
 
@@ -293,7 +294,7 @@
 
     function renderStage() {
       const t = stageTools[sel];
-      $('stage-pos').textContent = 'Gerätesimulation ' + (sel + 1) + ' / ' + stageTools.length;
+      $('stage-pos').textContent = (t.k === 'Gerät' ? 'Gerätesimulation ' : 'Simulation ') + (sel + 1) + ' / ' + stageTools.length;
       $('stage-title').textContent = t.t;
       $('stage-desc').textContent = t.d;
       $('stage-topic').textContent = AREAS[areaOf(t)].label + ' · ' + groupOf[t.g].name;
